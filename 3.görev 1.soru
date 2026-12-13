@@ -1,0 +1,70 @@
+
+#include <stdio.h>
+#include <stdint.h>
+
+// 1. Belirli bir biti 1 yapan (Set) fonksiyon
+void set_bit(uint8_t *reg, uint8_t bit_pos) {
+    *reg |= (1U << bit_pos);
+}
+
+// 2. Belirli bir biti 0 yapan (Clear) fonksiyon
+void clear_bit(uint8_t *reg, uint8_t bit_pos) {
+    *reg &= ~(1U << bit_pos);
+}
+
+// 3. Belirli bir biti tersine çeviren (Toggle) fonksiyon
+void toggle_bit(uint8_t *reg, uint8_t bit_pos) {
+    *reg ^= (1U << bit_pos);
+}
+
+// 4. Belirli bir biti okuyan (Read) fonksiyon (0 veya 1 döndürür)
+uint8_t read_bit(uint8_t reg, uint8_t bit_pos) {
+    return (reg >> bit_pos) & 1U;
+}
+
+// Değişkenin değerini 8-bit ikilik (binary) formatta yazdıran fonksiyon
+void print_binary(uint8_t reg) {
+    printf("0b");
+    for (int i = 7; i >= 0; i--) {
+        printf("%u", (reg >> i) & 1U);
+    }
+    printf(" (0x%02X)\n", reg);
+}
+
+int main() {
+    uint8_t my_register = 0b00000000; // Başlangıç değeri: 0
+
+    printf("Baslangic durumu       : ");
+    print_binary(my_register);
+
+    // 3. biti 1 yap (Set)
+    set_bit(&my_register, 3);
+    printf("3. bit SET sonrasi     : ");
+    print_binary(my_register);
+
+    // 7. biti 1 yap (Set)
+    set_bit(&my_register, 7);
+    printf("7. bit SET sonrasi     : ");
+    print_binary(my_register);
+
+    // 3. biti 0 yap (Clear)
+    clear_bit(&my_register, 3);
+    printf("3. bit CLEAR sonrasi   : ");
+    print_binary(my_register);
+
+    // 0. biti tersine cevir (Toggle: 0 -> 1)
+    toggle_bit(&my_register, 0);
+    printf("0. bit TOGGLE sonrasi  : ");
+    print_binary(my_register);
+
+    // 7. biti tersine cevir (Toggle: 1 -> 0)
+    toggle_bit(&my_register, 7);
+    printf("7. bit TOGGLE sonrasi  : ");
+    print_binary(my_register);
+
+    // 0. ve 3. bitlerin degerini oku (Read)
+    printf("0. bitin degeri        : %u\n", read_bit(my_register, 0));
+    printf("3. bitin degeri        : %u\n", read_bit(my_register, 3));
+
+    return 0;
+}
